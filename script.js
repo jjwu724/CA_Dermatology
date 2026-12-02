@@ -16,7 +16,6 @@ fetch('./shared.html')
     flagActive(currentPage);
     addDropdownListeners(canHover);
     addLinkListeners(currentPage, canHover);
-    addWideImgBorders(computedStyle);
     document.documentElement.classList.add('styles-loaded');
     observeNav();
     const incomingSection = getQueryParam(window.location.href, 'section');
@@ -156,29 +155,6 @@ function scrollToSection(sectionId) {
     window.scrollTo({
       top: topToScroll,
       behavior: 'smooth'
-    });
-  }
-}
-function addWideImgBorders(computedStyle) {
-  const firstWideImg = document.querySelector('.wideImg');
-  if (firstWideImg) {
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const aspectRatio = viewportWidth / viewportHeight;
-    const minThickness = 0;
-    const maxThickness = firstWideImg.getBoundingClientRect().left;
-    const images = document.querySelectorAll('.wideImg');
-    images.forEach(img => {
-      let borderWidth;
-      if (aspectRatio > 2) borderWidth = maxThickness;
-      else if (aspectRatio < 0.5) borderWidth = minThickness;
-      else {
-          const slope = (maxThickness - minThickness) / (2 - 0.5);
-          borderWidth = minThickness + slope * (aspectRatio - 0.5);
-      }
-      img.style.borderLeftWidth = `${borderWidth}px`;
-      img.style.borderRightWidth = `${borderWidth}px`;
-      if (img.dataset.color) img.style.setProperty('--wide-img-avg', img.dataset.color);
     });
   }
 }

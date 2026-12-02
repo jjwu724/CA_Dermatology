@@ -12,17 +12,18 @@
       --video-width: calc(2 * var(--pub-width));
       --video-padding: var(--section-padding);
     }
-    .twoImgContainer {
+    .galleryRow {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: var(--section-padding-half);
     }
-    .twoImgContainer img {
+    .galleryRow img {
       height: auto;
       flex: 1;
       min-width: 0;
       max-width: 100%;
+      border-radius: var(--border-radius);
     }
     .afterImgP {
       margin-top: calc(.25* var(--section-padding));
@@ -54,37 +55,37 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 12px;
-      background: #ffffff;
-      border: 1px solid #d9e2ec;
-      border-radius: 8px;
+      padding: var(--section-padding-half) var(--section-padding-quarter);
+      background: var(--highlight);
+      border: var(--thick-line) solid #d9e2ec;
+      border-radius: calc(2 * var(--border-radius));
       text-decoration: none;
       color: inherit;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
     .review-card:hover {
-      transform: translateY(-2px);
-      border-color: #1e40af; /* matches your navy header bar */
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(calc(-0.04 * var(--header-height)));
+      border-color: var(--base-color);
+      box-shadow: 0 calc(0.08 * var(--header-height)) calc(0.24 * var(--header-height)) rgba(0, 0, 0, 0.1);
     }
     .review-logo-wrap {
-      height: 44px;
+      height: calc(0.8 * var(--header-height));
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
+      margin-bottom: var(--section-padding-quarter);
     }
     .review-logo-wrap img {
+      width: 80%;
+      height: 100%;
       max-height: 100%;
-      max-width: 100%;
-      width: auto;
       object-fit: contain;
     }
     .review-label {
-      font-size: 0.85rem;
+      font-size: calc(0.85 * var(--section-font-size));
       font-weight: 600;
-      color: #1e3a8a;
+      color: var(--shadow-color);
       text-align: center;
     }
     .logo-grid {
@@ -124,7 +125,7 @@
       </p>
       <br>
       <h2>Our Mission</h2><hr>
-      <div class="twoImgContainer">
+      <div class="galleryRow">
         <img src="img/mission1.webp" alt="Patient 1">
         <img src="img/mission2.webp" alt="Patient 2">
         <img src="img/mission3.webp" alt="Patient 3">
@@ -132,7 +133,7 @@
       <p class="afterImgP">At California Dermatology, we approach dermatology with a deep understanding of the science behind skin health. We specialize in the precise diagnosis, effective treatment, and proactive prevention of a wide range of skin diseases and conditions. Our team combines extensive experience with a commitment to evidence-based medicine to ensure accurate diagnoses and personalized treatment plans. Our mission is to empower patients to achieve and maintain lasting skin health.</p>
       <br>
       <h2>Our Philosophy</h2><hr>
-      <div class="twoImgContainer">
+      <div class="galleryRow">
         <img src="img/philosophy1.webp" alt="Skin 1">
         <img src="img/philosophy2.webp" alt="Skin 2">
         <img src="img/philosophy3.webp" alt="Skin 3">

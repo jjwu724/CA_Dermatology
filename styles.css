@@ -30,7 +30,7 @@
   --nav-border: calc(.04 * var(--nav-height));
   --nav-font-size: var(--header-font-size);
   --nav-corner: calc(.5 * var(--border-radius));
-  --nav2-offset: 0px;
+  --nav2-offset: 0;
   --dropdown-right-align-left: 0;
   --dropdown-right-align-right: "auto";
   --icon-gap: calc(.2 * var(--nav-height));
@@ -192,7 +192,7 @@ nav li a {
   font-weight: 500;
   color: white;
   text-decoration: none;
-  text-shadow: 0px calc(-.06 * var(--nav-font-size)) 0 black;
+  text-shadow: 0 calc(-.06 * var(--nav-font-size)) 0 black;
 }
 nav li a.active {background-color: var(--shadow-color);}
 nav li a.active:hover {
@@ -216,7 +216,7 @@ nav #icon-container img {
   display: inline-block;
   width: auto;
   height: calc(.8* var(--nav-height));
-  filter: drop-shadow(0px calc(-.03 * var(--nav-font-size)) 0 black);
+  filter: drop-shadow(0 calc(-.03 * var(--nav-font-size)) 0 black);
 }
 #nav-shared1 {z-index: 2;}
 #nav-shared2 {z-index: 1;}
@@ -305,11 +305,12 @@ section {
   font-size: var(--section-font-size);
 }
 .wideImg {
+  display: block;
   width: 100%;
-  height: auto;
-  box-sizing: border-box;
-  border-left: 5px solid var(--wide-img-avg);
-  border-right: 5px solid var(--wide-img-avg);
+  /* Scales with width, so dragging the bottom edge up won't shrink it */
+  max-height: 15vw;
+  object-fit: contain;
+  background-color: var(--wide-img-avg);
 }
 .afterImgP {
   margin-top: calc(.25* var(--section-padding));
