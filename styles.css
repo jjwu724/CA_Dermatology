@@ -32,7 +32,7 @@
   --nav-corner: calc(.5 * var(--border-radius));
   --nav2-offset: 0;
   --dropdown-right-align-left: 0;
-  --dropdown-right-align-right: "auto";
+  --dropdown-right-align-right: auto;
   --icon-gap: calc(.2 * var(--nav-height));
   --main-padding-vertical: calc(.4 * var(--header-height));
   --main-padding-horizontal: calc(2 * var(--main-padding-vertical));
@@ -42,6 +42,7 @@
   --section-padding-eighth: calc(.125 * (var(--section-padding)));
   --section-padding-double: calc(2 * (var(--section-padding)));
   --section-font-size: calc(1.2 * var(--header-font-size));
+  --section-max-width: calc(18 * var(--header-height));
   --thin-line: .1vh;
   --normal-line: calc(1.25 * var(--thin-line));
   --thick-line: calc(2 * var(--thin-line));
@@ -54,11 +55,12 @@
     --header-padding: .25vh;
     --nav-height: calc(.8 * var(--header-height));
     --nav-font-size: calc(1.2 * var(--header-font-size));
-    --dropdown-right-align-left: "auto";
+    --dropdown-right-align-left: auto;
     --dropdown-right-align-right: 0;
     --main-padding-vertical: calc(.2 * var(--header-height));
     --main-padding-horizontal: calc(.24 * var(--header-height));
     --section-padding: calc(1.25 * var(--main-padding-horizontal));
+    --section-max-width: none;
     --thin-line: .08vh;
   }
   .parent-ul > li:first-child:not(.no-pipe)::before {display: none;}
@@ -303,6 +305,8 @@ section {
   box-shadow: 0 0 1vh rgba(0, 0, 0, 0.25);
   font-family: "Roboto Flex", sans-serif;
   font-size: var(--section-font-size);
+  max-width: var(--section-max-width, none);
+  margin-inline: auto;
 }
 .wideImg {
   display: block;

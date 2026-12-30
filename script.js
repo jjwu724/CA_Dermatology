@@ -121,7 +121,7 @@ function addDropdownListeners(canHover) {
     if (!dropdownContainer.classList.contains('force-left')) {
       const rect = dropdownContainer.getBoundingClientRect();
       const overflowRight = rect.right - document.documentElement.clientWidth;
-      console.log(rect.right + ', ' + document.documentElement.clientWidth + ', ' + overflowRight);
+      //console.log(rect.right + ', ' + document.documentElement.clientWidth + ', ' + overflowRight);
       if (overflowRight > 0) dropdownContainer.classList.add('dropdown-right');
     }
   }
